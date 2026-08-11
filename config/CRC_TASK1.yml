@@ -1,0 +1,64 @@
+#opt
+train_epoch: 50
+warmup_epoch: 20
+
+wd: 0.00001
+lr: 0.0001
+
+
+mode: train  # run mode: train or evaluate
+checkpoint_path: '<YOUR_CHECKPOINT_PATH>/checkpoint-best.pth'
+eval_data_dir: '<YOUR_DATA_DIR>/eval_dataset.h5'
+
+min_lr: 0
+
+#dset
+dataset: dataset_name
+B: 1
+n_class: 2
+w_loss: 0.5
+
+
+use_youden: 1
+manual_threshold:
+
+# Attention export config
+enable_attention_export: 1
+
+# Early stopping
+early_stopping: 1
+patience: 20
+min_delta: 0.001
+monitor: val_auc
+
+# HFEModel specific parameters
+gate: true
+size_arg: "small"
+k_sample: 7
+dropout: true
+use_hamiltonian: true
+hamiltonian_alpha_init:
+hamiltonian_time_steps: 9
+hamiltonian_delta_t: 0.01
+hamiltonian_evolution_type: 'symplectic'
+
+
+#CONCH
+data_dir: ''
+val_dir: ''
+D_feat: 512
+D_inner: 448
+
+n_worker: 0
+pin_memory: False
+n_shot: -1
+seed: 0
+
+
+arch: HFEModel
+
+train_ratio: 0.7
+val_ratio: 0.2
+test_ratio: 0.1
+lossindex: CrossEntropyLoss
+wandb_mode: disabled
